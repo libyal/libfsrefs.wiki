@@ -1,6 +1,6 @@
 Library and tools to access the Resilient File System (ReFS).
 
-Note that this project currently only focuses on the analysis of the format.
+*Note that this project currently only focuses on the analysis of the format.*
 
 Planned:
 * Library to read the format
