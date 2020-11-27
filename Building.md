@@ -79,8 +79,6 @@ cd libfsrefs\
 .\autogen.ps1
 ```
 
-Check "appveyor.yml" to make sure there are additional PowerShell scripts you need to run.
-
 # Using GNU Compiler Collection (GCC)
 
 Before you build the libfsrefs source code using the GNU Compiler Collection (GCC) you'll need to have compilation and build tools installed.
@@ -136,6 +134,13 @@ To make static executables add --enable-static-executables=yes to configure, .e.
 ./configure --enable-static-executables=yes
 ```
 
+Check if the executables can be run.
+
+Disable multi-thread support with `--enable-multi-threading-support=no` if you get an error similar to:
+```
+libcthreads_read_write_lock_grab_for_write: unable to lock read/write lock for write with error: Deadlock condition detected.
+```
+
 ## Cygwin
 If you want to use Cygwin to build libfsrefs make sure to have the following packages installed:
 
@@ -167,39 +172,6 @@ To be able to use the DLL on other systems than the build system you'll also nee
 * cygwin1.dll
 
 ## macOS
-### Universal binary
-With XCode you can build a macOS universal binary to run on multiple architectures. The supported architectures and exact command differs per version of macOS.
-
-#### Mac OS X 10.4
-E.g. on Mac OS X 10.4 to build an PPC and Intel 32-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Developer/SDKs/MacOSX10.4u.sdk -arch ppc -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Developer/SDKs/MacOSX10.4u.sdk -arch ppc -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
-#### Mac OS X 10.6
-E.g. on Mac OS X 10.6 to build an Intel 32-bit and 64-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Developer/SDKs/MacOSX10.6.sdk -arch x86_64 -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Developer/SDKs/MacOSX10.6.sdk -arch x86_64 -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
-#### Mac OS X 10.7
-E.g. on Mac OS X 10.7 to build an Intel 32-bit and 64-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.7.sdk -arch x86_64 -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.7.sdk -arch x86_64 -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
 ### libtoolize
 If you find that libtoolize is missing use glibtoolize instead.
 
@@ -446,7 +418,7 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 
 To build libfsrefs using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt-get install build-essential debhelper fakeroot autotools-dev 
+sudo apt install build-essential debhelper fakeroot autotools-dev 
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -469,10 +441,21 @@ To install, e.g. the library:
 sudo dpkg -i libfsrefs_<version>-1_<arch>.deb
 ```
 
+## Troubleshooting
+
+```
+dpkg-source: error: can't build with source format '3.0 (quilt)': no upstream tarball' found at ../libfsrefs-<version>.orig.tar.{bz2,gz,lzma,xz}
+```
+
+This means dpkg-buildpackage cannot find the source distribution package. Make sure it is provided as:
+```
+../libfsrefs-<version>.orig.tar.gz
+```
+
 # Using RedHat package tools (RPM)
 To build libfsrefs using the RedHat package tools make sure you have the following packages installed:
 ```
-yum install rpm-build 
+dnf install rpm-build 
 ```
 
 To build:
@@ -501,9 +484,11 @@ The following instructions show how to build libfsrefs.pkg and libfsrefs.dmg fro
 
 First build libfsrefs:
 ```
-./configure --prefix=/usr
+./configure --prefix=/usr/local
 make
 ```
+
+For System Integrity Protection "/usr/local" is used instead of "/usr".
 
 Next install the build files using DESTDIR
 ```
@@ -529,7 +514,7 @@ $PWD/tmp/
 If you are planning to distribute libfsrefs.pkg make sure it contains a copy of LGPL license:
 ```
 mkdir -p $PWD/tmp/usr/share/doc/libfsrefs
-cp AUTHORS COPYING NEWS README $PWD/tmp/usr/share/doc/libfsrefs
+cp AUTHORS COPYING COPYING.LESSER NEWS README $PWD/tmp/usr/share/doc/libfsrefs
 ```
 
 To create the package (directory):

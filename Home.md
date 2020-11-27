@@ -1,4 +1,4 @@
-Library and tools to access the Resilient File System (ReFS).
+libfsrefs is a library to access the Resilient File System (ReFS).
 
 Note that this project currently only focuses on the analysis of the format.
 
