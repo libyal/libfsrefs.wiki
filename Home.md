@@ -15,5 +15,5 @@ For more information see:
 
 * [How to build from source](https://github.com/libyal/libfsrefs/wiki/Building)
 * [Downloads](https://github.com/libyal/libfsrefs/releases)
-* [Documentation](https://github.com/libyal/libfsrefs/tree/master/documentation)
+* [Documentation](https://github.com/libyal/libfsrefs/tree/main/documentation)
 
