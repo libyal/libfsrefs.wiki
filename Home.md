@@ -5,7 +5,16 @@ Note that this project currently only focuses on the analysis of the format.
 Project information:
 
 * Status: experimental
-* Licence: LGPLv3+
+* Licence: LGPL-3.0-or-later
+
+Read-only supported ReFS formats:
+
+* version 1
+
+Unsupported ReFS format features:
+
+* ReFS version 2
+* ReFS version 3
 
 Planned:
 
